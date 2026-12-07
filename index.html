@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스팀 인디게임 블루오션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 게임 기획 회의 보드, 짧고 분명하게
+   IDEA: 바다 해도(海圖) — 파란 바다(빈 시장)와 붉은 바다(경쟁 시장)
+   PICTURE: 두 바다로 나뉜 해도 위에 장르 부표, 붉은 쪽은 촘촘, 파란 쪽은 듬성
+   COLOUR and TYPE: 심해 남색 + 산호 빨강 + 형광 하늘색, Do Hyeon 제목 + Noto Sans KR 본문
+   LAYOUT: 결론 → 해도 → 데이터 표 → 블루 5 → 레드 5 → 추천 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#08182b);--panel:light-dark(#ffffff,#0f2540);--ink:light-dark(#0b1a2c,#e9f1fb);--mute:light-dark(#4a5b70,#9fb3c9);--blue:light-dark(#0b63c9,#5cc4ff);--red:light-dark(#d33a2c,#ff6b5c);--line:light-dark(#d6dee8,#1d3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px);margin-top:8px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:17px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;margin-top:14px}
+.hero{display:grid;gap:24px}
+.fig{position:relative;min-height:300px;border-radius:14px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:10px max(5vw,16px);position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+.scroll a:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .n{font-family:"Do Hyeon",sans-serif;font-size:28px;line-height:1}
+.blue .n{color:var(--blue)}.red .n{color:var(--red)}
+.card dl{margin:10px 0 0;display:grid;gap:8px}
+.card dt{font-size:13px;font-weight:700;color:var(--mute)}
+.card dd{margin:0}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;margin-bottom:8px}
+.blue .tag{color:var(--blue)}.red .tag{color:var(--red)}
+.pick{background:var(--blue);color:#fff;border-radius:14px;padding:22px}
+.pick h2{color:#fff}.pick p{color:#fff}
+.pick ol{margin:0 0 12px;padding-left:22px}
+.src a{color:var(--blue);overflow-wrap:anywhere}
+.src li{margin-bottom:6px;font-size:14px}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1.1fr;align-items:center}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.buoy{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div>
+    <h1>방치형·가게 게임은 붉은 바다, 밀고·불고·쌓는 게임은 비어 있다</h1>
+    <p class="lead">2026년 스팀은 출시 수가 약 45% 늘었지만, 혼자 하는 방치형과 가게 운영 게임은 흥행작이 오히려 줄었습니다. 설명 없이 이해되는 단순 반복 노동 게임 주제를 블루오션 5개, 레드오션 5개로 정리했습니다.</p>
+    <p class="note">스팀 전체 데이터를 직접 수집하지는 못했습니다(작업 환경의 외부 접속 차단). 2026년 공개 통계 기사와 분석 사이트로 확인한 추정치이며, 출처마다 차이가 있습니다.</p>
+  </div>
+  <div class="fig" id="map" role="img" aria-label="붉은 바다에는 방치형, 가게 운영, 서바이버즈라이크, 땅파기, 청소 장르가 몰려 있고, 파란 바다에는 밀기, 불기, 쌓기, 깨기, 깎기가 드문드문 떠 있는 해도"><svg id="mapsvg"></svg></div>
+</header>
+
+<nav class="scroll" aria-label="목차">
+  <a href="#data">2026 데이터</a><a href="#blue">블루오션 5</a><a href="#red">레드오션 5</a><a href="#pick">추천</a><a href="#sources">출처</a>
+</nav>
+
+<section class="band" id="data">
+  <h2>숫자로 보면: 출시는 폭증, 흥행은 감소</h2>
+  <table class="stack">
+    <thead><tr><th>항목</th><th>수치</th><th>의미</th></tr></thead>
+    <tbody id="datarows"></tbody>
+  </table>
+  <p class="note">2026년 흥행 공식: 싸고(약 5달러), 규칙이 한눈에 보이고, 친구와 하면 웃긴 장면이 나온다. 그래서 블루오션 주제마다 멀티 모드를 붙였습니다.</p>
+</section>
+
+<section class="band" id="blue">
+  <h2>블루오션 5: 아무도 안 하는 노동</h2>
+  <p>파기·닦기·진열·누르기는 넘쳐납니다. 밀기·부풀리기·쌓기·깨기·깎기는 거의 없습니다.</p>
+  <div class="cards" id="bluecards"></div>
+</section>
+
+<section class="band" id="red">
+  <h2>레드오션 5: 수요는 있지만 싸움터</h2>
+  <p>이미 검증된 장르에 차별점을 하나씩 얹었습니다. 대신 경쟁 위험이 큽니다.</p>
+  <div class="cards" id="redcards"></div>
+</section>
+
+<section class="band" id="pick">
+  <div class="pick">
+    <h2>하나만 만든다면: 푸시맨</h2>
+    <ol>
+      <li><b>푸시맨</b> — 저가 + 물리 혼돈 + 친구와 멀티. 2026년 흥행 공식에 가장 잘 맞고 짤이 가장 잘 나옵니다.</li>
+      <li><b>풍선 장인</b> — 개발 규모가 가장 작습니다. 멀티 '폭탄 돌리기'로 스트리밍에 강합니다.</li>
+    </ol>
+    <p>피해야 할 것: 혼자 하는 순수 방치형·가게 운영 게임. 출시량은 2~7배 늘었는데 흥행작 수는 줄었습니다.</p>
+  </div>
+</section>
+
+<section class="band src" id="sources">
+  <h2>출처</h2>
+  <ul id="srclist"></ul>
+</section>
+
+<script>
+{
+const data=[
+ ["스팀 전체 출시 수","2026년 9/27까지 19,375개 (전년 같은 기간 13,339개)","노출 경쟁이 더 심해짐"],
+ ["매출 1,000달러 미만","2025년 출시작의 약 66%","대부분은 거의 안 팔림"],
+ ["가게 운영(Shop Keeper)","477개 (전년 같은 기간 65개)","가장 빨리 차는 장르 → 레드"],
+ ["방치형(Idler)","1,566개 (+150%), 리뷰 1천 이상 흥행작 4개 (전년 5개)","출시 폭증, 흥행 감소 → 레드"],
+ ["서바이버즈라이크(Bullet Heaven)","+406% (태그 개편 효과 포함)","레드"],
+ ["2026 최대 흥행작","Meccha Chameleon: 약 5달러, 2인 개발, 한 달 1,500만 장","저가 + 클립 + 스트리머 확산"],
+ ["그 밖의 흥행작","How to Fish 등 혼돈형 협동 게임 (리뷰 5.6만, 긍정 95%)","단순 아이디어 + 멀티 혼돈"]
+];
+document.getElementById('datarows').innerHTML=data.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const blue=[
+ ["푸시맨: 만원 지하철","밀기","꽉 찬 지하철 문 앞에서 승객을 밀어 넣는다. 문이 닫히기 전까지가 제한 시간.","밀기 → 칸이 꽉 참 → 장갑·힘 업그레이드 → 더 큰 역, 더 많은 승객","물리 엔진으로 찌그러지고 튀어나오는 장면이 그대로 짤. 출퇴근 경험은 전 세계 공통.","친구 4명이 같은 문에 동시에 밀기. 서로 방해하면 승객이 튕겨 나온다."],
+ ["풍선 장인","부풀리기","클릭할 때마다 풍선이 커진다. 클수록 비싸지만 터지면 0원.","불기 → 팔지 고민 → 재질 업그레이드 → 집채만 한 풍선","클리커에 '조금만 더?' 긴장감. 터지기 직전이 스트리밍 최고의 순간.","한 풍선을 돌아가며 부는 '폭탄 돌리기'. 터뜨린 사람이 진다."],
+ ["도미노 백만 개","쌓기","도미노를 하나씩 세운다. 건드리면 다 무너진다. 다 세우면 쓰러뜨린다.","세우기 → 쓰러뜨리기 → 개수만큼 보상 → 자동 배치 로봇 → 백만 개","지루한 노동 뒤 확실한 보상 장면. 실수로 다 무너뜨린 사고 영상도 바이럴.","같이 세우는데 한 명은 몰래 방해꾼. 범인 찾기."],
+ ["쇄빙선","깨기","얼어붙은 바다를 배로 들이받아 나아간다.","들이받기 → 얼음 조각 수집 → 뱃머리·엔진 업그레이드 → 북극점","땅파기의 재미를 옆으로 옮겼다. 얼음 깨지는 소리가 시원하다.","배 여러 척이 같은 빙하를 두고 북극점 레이스."],
+ ["한 줄 껍질 깎기","깎기","사과·감자·수박 껍질을 끊기지 않게 한 줄로 깎는다.","깎기 → 길이만큼 점수 → 칼 업그레이드 → 거대·기묘한 과일","클립 하나로 규칙이 이해된다. 쇼츠·틱톡에 딱.","같은 과일을 동시에 깎아 누가 더 길게 깎나 대결."]
+];
+const red=[
+ ["책상 위 고양이 쓰다듬기","화면 하단 방치형","작업하는 동안 화면 아래 고양이가 털을 뿜는다. 털로 실타래를 만든다.","털로 스웨터를 떠서 다른 고양이에게 입힌다.","Bongo Cat 이후 매달 비슷한 게임이 쏟아진다."],
+ ["메뚜기떼 vs 농부","서바이버즈라이크","낫 한 자루로 몰려오는 메뚜기 수만 마리를 막는다.","살아남은 만큼 작물을 수확해 무기를 업그레이드.","공개 예정작이 가장 많은 장르라 눈에 띄기 어렵다."],
+ ["붕어빵 노점 시뮬레이터","가게 운영","반죽 → 팥 → 틀 뒤집기 → 팔기를 끝없이 반복.","한국 길거리 노점이 서양 시장에서 새롭다. 겨울 시즌 마케팅.","2026년 가장 빨리 차는 장르. 이용자가 지쳐 있다."],
+ ["우물 파기","땅파기","마을을 위해 물이 나올 때까지 판다.","너무 깊이 파면 용암, 석유, 정체 모를 무언가가 솟는다.","땅파기 아류작이 이미 많다."],
+ ["낙서 지우기","세척 시뮬레이터","도시 벽 낙서를 고압 세척기로 지운다.","다 지우면 밑에서 옛날 벽화가 드러난다.","PowerWash 계열과 직접 비교된다."]
+];
+document.getElementById('bluecards').innerHTML=blue.map((b,i)=>`<article class="card blue"><div class="n">${i+1}</div><h3>${b[0]}</h3><span class="tag">${b[1]}</span><p>${b[2]}</p><dl><dt>반복 구조</dt><dd>${b[3]}</dd><dt>흥행 포인트</dt><dd>${b[4]}</dd><dt>멀티 모드</dt><dd>${b[5]}</dd></dl></article>`).join('');
+document.getElementById('redcards').innerHTML=red.map((r,i)=>`<article class="card red"><div class="n">${i+1}</div><h3>${r[0]}</h3><span class="tag">${r[1]}</span><p>${r[2]}</p><dl><dt>차별점</dt><dd>${r[3]}</dd><dt>위험</dt><dd>${r[4]}</dd></dl></article>`).join('');
+
+const src=[
+ ["Steam Page Analyzer – 2026년 가장 빨리 차는 장르","https://www.steampageanalyzer.com/blog/steam-niches-2026-filling-fastest"],
+ ["Steam Page Analyzer – Idler","https://www.steampageanalyzer.com/niches/idler"],
+ ["How To Market A Game – 2026 Q1","https://howtomarketagame.com/2026/05/14/2026-q1-games/"],
+ ["PC Gamer – 1주일에 방치형 54개 출시","https://pcgamer.com/gaming-industry/steam-week-in-review-54-idle-games-released-on-steam-last-week-and-many-look-eerily-similar"],
+ ["KitGuru – 2025년 19,000개 이상 출시","https://www.kitguru.net/gaming/joao-silva/steam-data-shows-over-19000-games-released-in-2025/"],
+ ["GamesRadar – 5,000개 이상이 등록비도 회수 못 함","https://gamesradar.com/games/over-5-000-games-released-on-steam-this-year-didnt-make-enough-money-to-recover-the-usd100-fee-to-put-a-game-on-valves-store-research-estimates"],
+ ["Windows Central – Meccha Chameleon 1,500만 장","https://www.windowscentral.com/gaming/the-viral-hit-of-2026-has-sold-15-million-copies-in-a-month-on-steam-costs-usd5-and-was-made-by-2-people"],
+ ["Player.One – How to Fish","https://www.player.one/how-fish-steams-newest-viral-hit-why-are-chaotic-co-op-games-taking-over-163910"]
+];
+document.getElementById('srclist').innerHTML=src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+
+const s=document.getElementById('mapsvg');
+const reds=["방치형","가게 운영","서바이버즈","땅파기","청소","클리커","하단 방치","마트"];
+const blues=["밀기","불기","쌓기","깨기","깎기"];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const mid=W*0.5,small=W<520;
+  let g=`<defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a63"/><stop offset="1" stop-color="#9e1f17"/></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb6ff"/><stop offset="1" stop-color="#0a2f66"/></linearGradient></defs>`;
+  g+=`<rect x="0" y="0" width="${mid}" height="${H}" fill="url(#rs)"/><rect x="${mid}" y="0" width="${W-mid}" height="${H}" fill="url(#bs)"/>`;
+  for(let k=1;k<6;k++){const y=H*k/6;g+=`<path d="M0 ${y} Q ${W*0.25} ${y-8} ${W*0.5} ${y} T ${W} ${y}" stroke="rgba(255,255,255,.18)" fill="none"/>`;}
+  g+=`<text x="16" y="34" fill="#fff" font-family="Do Hyeon,sans-serif" font-size="${small?20:26}">붉은 바다</text><text x="${mid+16}" y="34" fill="#fff" font-family="Do Hyeon,sans-serif" font-size="${small?20:26}">파란 바다</text>`;
+  const list=small?reds.slice(0,6):reds;
+  list.forEach((t,i)=>{const cols=2,cx=(i%cols)*(mid-32)/cols+16,cy=60+Math.floor(i/cols)*((H-80)/Math.ceil(list.length/cols));const w=Math.min((mid-48)/2,t.length*14+26);g+=`<g class="buoy" style="animation-delay:${i*.2}s"><rect x="${cx}" y="${cy}" width="${w}" height="30" rx="15" fill="rgba(0,0,0,.28)"/><text x="${cx+w/2}" y="${cy+20}" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans KR,sans-serif">${t}</text></g>`;});
+  blues.forEach((t,i)=>{const cx=mid+30+(i%2)*(W-mid-60)*0.5,cy=70+i*((H-110)/blues.length);g+=`<g class="buoy" style="animation-delay:${i*.3}s"><circle cx="${cx+22}" cy="${cy+12}" r="22" fill="#fff"/><text x="${cx+22}" y="${cy+17}" fill="#0a2f66" font-size="14" font-weight="700" text-anchor="middle" font-family="Noto Sans KR,sans-serif">${t}</text></g>`;});
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
